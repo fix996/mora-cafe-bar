@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mora - Bar Vintage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #fef9f3;
+            color: #5c3d2e;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, #ff7b25, #ffa040);
+            padding: 20px 0;
+            border-bottom: 5px solid #e65c00;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        /* Sección Hero */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-text {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #fff;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Productos */
+        .products {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ff7b25;
+            border-bottom: 2px solid #ffa040;
+            padding-bottom: 10px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #ffa040;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #ff7b25;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ff7b25;
+        }
+        
+        .product-description {
+            margin-bottom: 15px;
+            color: #7d5d3b;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e65c00;
+        }
+        
+        /* Panel de Administración */
+        .admin-access {
+            background-color: #fff5e6;
+            padding: 30px;
+            margin: 50px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffa040;
+            text-align: center;
+        }
+        
+        .admin-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff7b25;
+        }
+        
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #7d5d3b;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ff7b25;
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: #fffdf8;
+        }
+        
+        .btn-login {
+            background: linear-gradient(to right, #ff7b25, #ffa040);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 123, 37, 0.3);
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(to right, #e65c00, #ff7b25);
+            box-shadow: 0 6px 12px rgba(255, 123, 37, 0.4);
+        }
+        
+        .admin-panel {
+            background-color: #fff5e6;
+            padding: 30px;
+            margin: 50px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffa040;
+            display: none;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .admin-buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .btn-update {
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-update:hover {
+            background: linear-gradient(to right, #219653, #27ae60);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-delete {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-delete:hover {
+            background: linear-gradient(to right, #c0392b, #a93226);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-add {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-add:hover {
+            background: linear-gradient(to right, #2980b9, #21618c);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-new {
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(155, 89, 182, 0.3);
+        }
+        
+        .btn-new:hover {
+            background: linear-gradient(to right, #8e44ad, #7d3c98);
+            box-shadow: 0 6px 12px rgba(155, 89, 182, 0.4);
+        }
+        
+        .btn-logout {
+            background: linear-gradient(to right, #95a5a6, #7f8c8d);
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(149, 165, 166, 0.3);
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .btn-logout:hover {
+            background: linear-gradient(to right, #7f8c8d, #6c7b7d);
+            box-shadow: 0 6px 12px rgba(149, 165, 166, 0.4);
+        }
+        
+        /* Información del local */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .info-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffa040;
+        }
+        
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ff7b25;
+            border-bottom: 1px solid #ffa040;
+            padding-bottom: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #ff7b25, #ffa040);
+            color: #fff;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            margin: 0 15px;
+            font-size: 1.8rem;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s, color 0.3s;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            color: #fef9f3;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Mensajes de error/éxito */
+        .message {
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
+        /* Formulario para nuevo producto */
+        .new-product-form {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            border: 2px dashed #ff7b25;
+            display: none;
+        }
+        
+        .new-product-form.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .admin-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">MORA CAFE BAR</div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-text">
+            <h1>El sabor de siempre</h1>
+            <p>El cafe mas rico y las mejores facturas </p>
+        </div>
+    </section>
+    
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="product-grid" id="product-grid">
+                <!-- Producto 1: Café -->
+                <div class="product-card" id="product-1">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Café" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Café Especial de la Casa</h3>
+                        <p class="product-description">Nuestra selección premium de granos arábicos tostados a la perfección. Un equilibrio perfecto entre acidez y cuerpo.</p>
+                        <p class="product-price">$20.000</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 2: Facturas -->
+                <div class="product-card" id="product-2">
+                    <img src="https://images.pexels.com/photos/3724/food-morning-breakfast-orange-juice.jpg" alt="Facturas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Facturas Artesanales</h3>
+                        <p class="product-description">Deliciosas facturas recién horneadas: medialunas, vigilantes y pepas de membrillo. La tradición en cada bocado.</p>
+                        <p class="product-price">$15.000</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 3: Postre -->
+                <div class="product-card" id="product-3">
+                    <img src="https://images.pexels.com/photos/2373520/pexels-photo-2373520.jpeg" alt="Postre" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Torta Brownie con Dulce de Leche</h3>
+                        <p class="product-description">Una irresistible combinación de brownie húmedo, dulce de leche y crema chantilly. Nuestro postre más pedido.</p>
+                        <p class="product-price">$25.000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Panel de acceso para administrador -->
+    <section class="admin-access" id="admin-access">
+        <div class="container">
+            <h2 class="admin-title">Acceso Administrativo</h2>
+            <div class="message error" id="login-error">Credenciales incorrectas. Intente nuevamente.</div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="admin-email">Correo electrónico:</label>
+                    <input type="email" id="admin-email" placeholder="admin@cafemora.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Contraseña:</label>
+                    <input type="password" id="admin-password" placeholder="Ingrese su contraseña" required>
+                </div>
+                <button type="submit" class="btn-login">Ingresar al Panel</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Panel de administración (oculto inicialmente) -->
+    <section class="admin-panel" id="admin-panel">
+        <div class="container">
+            <h2 class="admin-title">Panel de Administración</h2>
+            <div class="message success" id="update-success">Producto actualizado correctamente.</div>
+            <div class="message success" id="delete-success">Producto eliminado correctamente.</div>
+            <div class="message success" id="add-success">Nuevo producto agregado correctamente.</div>
+            
+            <form class="admin-form" id="admin-form">
+                <div class="form-group">
+                    <label for="product-select">Seleccionar Producto:</label>
+                    <select id="product-select">
+                        <option value="1">Café Especial de la Casa</option>
+                        <option value="2">Facturas Artesanales</option>
+                        <option value="3">Torta Brownie con Dulce de Leche</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-name">Nombre del Producto:</label>
+                    <input type="text" id="product-name" placeholder="Ingrese el nombre del producto">
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Descripción:</label>
+                    <textarea id="product-description" placeholder="Ingrese la descripción del producto"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Precio ($):</label>
+                    <input type="number" id="product-price" placeholder="Ingrese el precio (ej: 20000)">
+                </div>
+                <div class="form-group">
+                    <label for="product-image">URL de la Imagen:</label>
+                    <input type="text" id="product-image" placeholder="Ingrese la URL de la imagen">
+                </div>
+                <div class="admin-buttons">
+                    <button type="button" class="btn btn-update" id="update-btn">Actualizar Producto</button>
+                    <button type="button" class="btn btn-delete" id="delete-btn">Eliminar Producto</button>
+                    <button type="button" class="btn btn-new" id="new-product-btn">Agregar Nuevo Producto</button>
+                </div>
+            </form>
+            
+            <!-- Formulario para nuevo producto -->
+            <div class="new-product-form" id="new-product-form">
+                <h3>Agregar Nuevo Producto</h3>
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="new-product-name">Nombre del Producto:</label>
+                        <input type="text" id="new-product-name" placeholder="Ingrese el nombre del nuevo producto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-description">Descripción:</label>
+                        <textarea id="new-product-description" placeholder="Ingrese la descripción del producto" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-price">Precio ($):</label>
+                        <input type="number" id="new-product-price" placeholder="Ingrese el precio (ej: 20000)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-image">URL de la Imagen:</label>
+                        <input type="text" id="new-product-image" placeholder="Ingrese la URL de la imagen" required>
+                    </div>
+                    <div class="admin-buttons">
+                        <button type="submit" class="btn btn-add" id="add-product-btn">Agregar Producto</button>
+                        <button type="button" class="btn btn-logout" id="cancel-add-btn">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            
+            <button class="btn btn-logout" id="logout-btn">Cerrar Sesión</button>
+        </div>
+    </section>
+    
+    <section class="info-section">
+        <div class="container">
+            <div class="info-card">
+                <h3 class="info-title">Horarios de Atención</h3>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes: 7:00 - 20:00 hs</p>
+                <p><i class="fas fa-clock"></i> Sábados: 8:00 - 22:00 hs</p>
+                <p><i class="fas fa-clock"></i> Domingos: 9:00 - 18:00 hs</p>
+            </div>
+            
+            <div class="info-card">
+                <h3 class="info-title">Dirección</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Alvear 420</p>
+                <p><i class="fas fa-city"></i> cruz del eje, Argentina</p>
+                <p><i class="fas fa-phone"></i> Tel:</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <h3>Seguinos en nuestras redes</h3>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">© 2023 Café Mora. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Funcionalidad del panel de administración
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const loginForm = document.getElementById('login-form');
+            const adminAccess = document.getElementById('admin-access');
+            const adminPanel = document.getElementById('admin-panel');
+            const logoutBtn = document.getElementById('logout-btn');
+            const loginError = document.getElementById('login-error');
+            const updateSuccess = document.getElementById('update-success');
+            const deleteSuccess = document.getElementById('delete-success');
+            const addSuccess = document.getElementById('add-success');
+            const newProductForm = document.getElementById('new-product-form');
+            const newProductBtn = document.getElementById('new-product-btn');
+            const cancelAddBtn = document.getElementById('cancel-add-btn');
+            const addProductForm = document.getElementById('add-product-form');
+            const productGrid = document.getElementById('product-grid');
+            
+            const productSelect = document.getElementById('product-select');
+            const productName = document.getElementById('product-name');
+            const productDescription = document.getElementById('product-description');
+            const productPrice = document.getElementById('product-price');
+            const productImage = document.getElementById('product-image');
+            const updateBtn = document.getElementById('update-btn');
+            const deleteBtn = document.getElementById('delete-btn');
+            
+            // Credenciales de administrador (en un caso real, esto estaría en el servidor)
+            const adminCredentials = {
+                email: "admin@cafemora.com",
+                password: "cafemora2023"
+            };
+            
+            // Contador para nuevos productos
+            let productCounter = 3;
+            
+            // Función para mostrar mensajes
+            function showMessage(messageElement) {
+                messageElement.style.display = 'block';
+                setTimeout(() => {
+                    messageElement.style.display = 'none';
+                }, 3000);
+            }
+            
+            // Función para formatear precios al estilo argentino
+            function formatPrice(price) {
+                return '$' + parseInt(price).toLocaleString('es-AR');
+            }
+            
+            // Manejo del login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('admin-email').value;
+                const password = document.getElementById('admin-password').value;
+                
+                if (email === adminCredentials.email && password === adminCredentials.password) {
+                    // Login exitoso
+                    adminAccess.style.display = 'none';
+                    adminPanel.classList.add('active');
+                    loginForm.reset();
+                } else {
+                    // Login fallido
+                    showMessage(loginError);
+                }
+            });
+            
+            // Cerrar sesión
+            logoutBtn.addEventListener('click', function() {
+                adminPanel.classList.remove('active');
+                adminAccess.style.display = 'block';
+                newProductForm.classList.remove('active');
+            });
+            
+            // Mostrar formulario para nuevo producto
+            newProductBtn.addEventListener('click', function() {
+                newProductForm.classList.add('active');
+            });
+            
+            // Cancelar agregar nuevo producto
+            cancelAddBtn.addEventListener('click', function() {
+                newProductForm.classList.remove('active');
+                addProductForm.reset();
+            });
+            
+            // Agregar nuevo producto
+            addProductForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newName = document.getElementById('new-product-name').value;
+                const newDescription = document.getElementById('new-product-description').value;
+                const newPrice = document.getElementById('new-product-price').value;
+                const newImage = document.getElementById('new-product-image').value;
+                
+                if (newName && newDescription && newPrice && newImage) {
+                    productCounter++;
+                    
+                    // Crear nuevo elemento de producto
+                    const newProduct = document.createElement('div');
+                    newProduct.className = 'product-card';
+                    newProduct.id = `product-${productCounter}`;
+                    
+                    newProduct.innerHTML = `
+                        <img src="${newImage}" alt="${newName}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">${newName}</h3>
+                            <p class="product-description">${newDescription}</p>
+                            <p class="product-price">${formatPrice(newPrice)}</p>
+                        </div>
+                    `;
+                    
+                    // Agregar a la grilla
+                    productGrid.appendChild(newProduct);
+                    
+                    // Agregar opción al selector
+                    const newOption = document.createElement('option');
+                    newOption.value = productCounter;
+                    newOption.textContent = newName;
+                    productSelect.appendChild(newOption);
+                    
+                    // Mostrar mensaje de éxito
+                    showMessage(addSuccess);
+                    
+                    // Limpiar formulario y ocultarlo
+                    addProductForm.reset();
+                    newProductForm.classList.remove('active');
+                }
+            });
+            
+            // Cargar datos del producto seleccionado
+            function loadProductData() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard) {
+                    productName.value = productCard.querySelector('.product-name').textContent;
+                    productDescription.value = productCard.querySelector('.product-description').textContent;
+                    
+                    // Obtener precio sin formato
+                    const priceText = productCard.querySelector('.product-price').textContent;
+                    const priceValue = priceText.replace('$', '').replace(/\./g, '');
+                    productPrice.value = parseInt(priceValue);
+                    
+                    productImage.value = productCard.querySelector('.product-image').src;
+                }
+            }
+            
+            // Actualizar producto
+            updateBtn.addEventListener('click', function() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard) {
+                    // Actualizar nombre
+                    productCard.querySelector('.product-name').textContent = productName.value;
+                    
+                    // Actualizar descripción
+                    productCard.querySelector('.product-description').textContent = productDescription.value;
+                    
+                    // Actualizar precio (formateado al estilo argentino)
+                    productCard.querySelector('.product-price').textContent = formatPrice(productPrice.value);
+                    
+                    // Actualizar imagen
+                    if (productImage.value) {
+                        productCard.querySelector('.product-image').src = productImage.value;
+                        productCard.querySelector('.product-image').alt = productName.value;
+                    }
+                    
+                    // Actualizar opción en el selector
+                    const option = productSelect.querySelector(`option[value="${productId}"]`);
+                    if (option) {
+                        option.textContent = productName.value;
+                    }
+                    
+                    showMessage(updateSuccess);
+                }
+            });
+            
+            // Eliminar producto
+            deleteBtn.addEventListener('click', function() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard && confirm('¿Está seguro de que desea eliminar este producto?')) {
+                    productCard.remove();
+                    
+                    // Eliminar opción del selector
+                    const option = productSelect.querySelector(`option[value="${productId}"]`);
+                    if (option) {
+                        option.remove();
+                    }
+                    
+                    // Seleccionar el primer producto disponible
+                    if (productSelect.options.length > 0) {
+                        productSelect.value = productSelect.options[0].value;
+                        loadProductData();
+                    } else {
+                        // Limpiar formulario si no hay productos
+                        productName.value = '';
+                        productDescription.value = '';
+                        productPrice.value = '';
+                        productImage.value = '';
+                    }
+                    
+                    showMessage(deleteSuccess);
+                }
+            });
+            
+            // Cargar datos cuando se cambia la selección
+            productSelect.addEventListener('change', loadProductData);
+            
+            // Cargar datos iniciales
+            loadProductData();
+        });
+    </script>
+</body>
+</html>
